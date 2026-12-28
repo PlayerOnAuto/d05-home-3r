@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>书香五缘 · 厦门 | A1 日景与家具布置</title>
+<link rel="preload" as="image" imagesrcset="static/0_living_sm.fca0c0323309.webp 800w, static/0_living_md.c3819f970f11.webp 1280w, static/0_living.47bc5abfce73.webp 2040w" imagesizes="(max-width: 900px) 100vw, 73vw" fetchpriority="high">
+<link rel="stylesheet" href="static/home.b9dd19f04c30.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23745336'/%3E%3Cpath d='M6 26V12Q16 -1 26 12V26M12 26V14Q16 7 20 14V26' stroke='white' fill='none'/%3E%3C/svg%3E">
+</head>
+<body data-mode="gallery">
+<header>
+ <div class="brand"><svg width="40" height="45" viewBox="0 0 40 45" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 39V15Q4 7 20 3Q36 7 37 15V39ZM9 39V17Q10 11 20 9Q30 11 31 17V39M15 39V19Q15 16 20 15Q25 16 25 19V39M1 39H39M20 39V23"/></svg><div><strong>书香五缘</strong><small>XIAMEN · JIANFA</small></div></div>
+ <nav id="nav">
+  <button data-mode="gallery" class="active" data-icon="photo">空间图集</button>
+  <button data-mode="pano" data-icon="pano">360° 全景</button>
+  <button data-mode="edit" data-icon="chair">家具布置</button>
+  <button data-mode="walk" data-icon="walk">自由漫游</button>
+ </nav>
+ <button class="outline" id="source" data-icon="plan">交付标准</button>
+</header>
+<main>
+ <section id="stage">
+  <div id="viewport">
+   <img id="hero" fetchpriority="high" data-key="0_living" sizes="(max-width: 900px) 100vw, 73vw" srcset="static/0_living_sm.fca0c0323309.webp 800w, static/0_living_md.c3819f970f11.webp 1280w, static/0_living.47bc5abfce73.webp 2040w" src="static/0_living.47bc5abfce73.webp"  alt="客厅渲染图">
+   <canvas id="gl"></canvas>
+   <div id="shade"></div>
+   <div class="sceneTop">
+    <span id="status">样板间还原 · 效果图</span>
+    <div class="tools">
+      <button class="glass" id="compare" data-icon="compare">日景对照</button>
+      <button class="glass round" id="maximize" title="全屏查看" aria-label="全屏查看" data-icon="full"></button>
+    </div>
+   </div>
+   <div id="caption"><div><small id="counter"></small><h1 id="title"></h1></div>
+    <div id="arrows"><button class="glass round" id="prev" aria-label="上一张" data-icon="left"></button><button class="glass round" id="next" aria-label="下一张" data-icon="right"></button></div>
+   </div>
+   <div id="loading" hidden>正在读取三维模型…</div>
+   <div id="editHud"><svg id="dimensions" aria-hidden="true"></svg>
+    <div class="dock" id="viewCtrl">
+     <button data-c="top">俯视</button><button data-c="iso">斜视</button><i></i>
+     <button data-c="out" data-icon="minus" title="缩小"></button><button data-c="in" data-icon="plus" title="放大"></button><button data-c="fit" data-icon="fit" title="居中"></button><i></i>
+     <button data-c="measure" title="在地面选择两点测距">测距</button><i></i>
+     <button data-c="undo" title="撤销" data-icon="undo"></button><button data-c="redo" title="重做" data-icon="redo"></button>
+    </div>
+    <div id="selected" hidden class="dock"><span></span><button data-c="rotate" title="旋转" data-icon="rotate"></button><button data-c="clone" title="复制" data-icon="copy"></button><button data-c="delete" title="移除" data-icon="remove"></button></div>
+   </div>
+   <div id="walkHud"><button data-step="w">↑</button><button data-step="a">←</button><button data-step="s">↓</button><button data-step="d">→</button></div>
+   <div id="panoHud" class="dock"><button data-c="out" data-icon="minus" title="缩小"></button><button data-c="fit">回正</button><button data-c="in" data-icon="plus" title="放大"></button></div>
+  </div>
+  <div id="strip"></div>
+  <div id="hints"></div>
+ </section>
+ <aside>
+  <div id="info">
+   <div class="eyebrow">厦门湖里 <span>/</span> D05 · A1</div>
+   <h2>三房横厅 <em>104.9 ㎡</em></h2>
+   <p class="stats">3 室 2 厅 2 卫<span></span>南向面宽约 15 m</p>
+   <hr>
+   <div class="sectionTitle">空间方案 <small>04</small></div>
+   <div id="styles"></div>
+   <hr>
+   <div class="sectionTitle"><span id="planLabel">空间定位</span><button id="raw" title="查看原始户型" data-icon="expand">户型图</button></div>
+   <div id="plan"></div>
+   <button id="material"></button><div id="note"></div>
+  </div>
+  <div id="library" hidden>
+   <div class="sectionTitle">家具布置<select aria-label="布置风格" id="scheme"><option value="0">样板间陈设</option><option value="1">暖橡木</option><option value="2">深胡桃木</option><option value="3">交付参考</option></select></div>
+   <p>玄关柜、橱柜及浴室柜和镜柜固定保留。其余家具与定制柜可自行布置，分方案自动保存。</p>
+   <div id="locations"><select aria-label="布置区域" id="area"><option value="all">全屋</option><option value="living">客餐厅</option><option value="studio">书房区</option><option value="master">主卧</option><option value="junior">儿童房</option><option value="east">次卧</option><option value="bath">公卫</option></select><button id="preview" data-icon="walk">漫游预览</button></div>
+   <div id="inspector" hidden><div class="sectionTitle"><b></b><button id="front">看正面</button><button id="attach">靠墙</button><button id="restoreSize">原尺寸</button></div>
+   <form id="dims"><label>宽<input aria-label="宽度毫米" type="number" required id="widthMM"></label><label>深<input aria-label="深度毫米" type="number" required id="depthMM"></label><label>高<input aria-label="高度毫米" type="number" required id="heightMM"></label><button>应用</button></form><small id="warning"></small></div>
+   <div id="layoutTools">
+    <button data-c="save" data-icon="save">导出</button><button data-c="open" data-icon="open">导入</button><button data-c="reset" data-icon="undo">复原</button>
+    <input id="file" type="file" accept=".json" hidden>
+   </div>
+   <div id="categories"><button class="active" data-cat="cab">柜体</button><button data-cat="furn">家具</button><button data-cat="list">已布置</button></div>
+   <div id="catalog"></div><div id="placed" hidden></div>
+   <button data-c="clearCab" id="clearCab">仅移除自配柜体</button>
+   <button data-c="clear" id="clear">清空全部自配家具</button>
+  </div>
+ </aside>
+</main>
+<dialog id="modal">
+ <div class="dialogTitle"><h2 id="modalName"></h2><button class="round outline" data-icon="close" id="close" aria-label="关闭"></button></div>
+ <div id="content"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>const files={"0_360":"static/0_360.e9d3a726005a.webp","0_360_env":"static/0_360_env.58edbb001f2e.webp","0_bath":"static/0_bath.74a9df2430a1.webp","0_bath_sm":"static/0_bath_sm.010a7f6c859b.webp","0_bath_tn":"static/0_bath_tn.5d338242ff5b.webp","0_east":"static/0_east.96263a7ea954.webp","0_east_sm":"static/0_east_sm.4ceb5301679a.webp","0_east_tn":"static/0_east_tn.b973a7b5af90.webp","0_hall":"static/0_hall.7735047d4e7c.webp","0_hall_sm":"static/0_hall_sm.e66a6b51f791.webp","0_hall_tn":"static/0_hall_tn.5a567260d747.webp","0_junior":"static/0_junior.2dfa2e4b3bd8.webp","0_junior_sm":"static/0_junior_sm.6577b433724b.webp","0_junior_tn":"static/0_junior_tn.de246dec62a8.webp","0_kitchen":"static/0_kitchen.31661594a007.webp","0_kitchen_sm":"static/0_kitchen_sm.2965cc72954c.webp","0_kitchen_tn":"static/0_kitchen_tn.74db9f16c799.webp","0_living":"static/0_living.47bc5abfce73.webp","0_living_md":"static/0_living_md.c3819f970f11.webp","0_living_sm":"static/0_living_sm.fca0c0323309.webp","0_living_tn":"static/0_living_tn.219ae5ac7905.webp","0_master":"static/0_master.e815a7eb6e0b.webp","0_master_sm":"static/0_master_sm.f624aa5ecb01.webp","0_master_tn":"static/0_master_tn.54c8ed7740bd.webp","0_studio":"static/0_studio.068c154f21ee.webp","0_studio_sm":"static/0_studio_sm.13754b601661.webp","0_studio_tn":"static/0_studio_tn.ae8e38a20b8c.webp","0_suite":"static/0_suite.ede507b4495a.webp","0_suite_sm":"static/0_suite_sm.aad5e0440e62.webp","0_suite_tn":"static/0_suite_tn.cc0fa6d5b2b2.webp","0_wardrobe":"static/0_wardrobe.ebf749f1b797.webp","0_wardrobe_sm":"static/0_wardrobe_sm.a7b36352739b.webp","0_wardrobe_tn":"static/0_wardrobe_tn.57f35a64f5bc.webp","1_360":"static/1_360.562adc62097a.webp","1_360_env":"static/1_360_env.7e66aa71db78.webp","1_bath":"static/1_bath.c0308f075587.webp","1_bath_sm":"static/1_bath_sm.7fce764c982c.webp","1_bath_tn":"static/1_bath_tn.a5add03bf416.webp","1_east":"static/1_east.dbbd8cdd3c6a.webp","1_east_sm":"static/1_east_sm.3067abd587ff.webp","1_east_tn":"static/1_east_tn.cc630975c3e4.webp","1_hall":"static/1_hall.58c5883f5737.webp","1_hall_sm":"static/1_hall_sm.94f7f93601ba.webp","1_hall_tn":"static/1_hall_tn.0d90f2d7e1ed.webp","1_junior":"static/1_junior.48857f2dd439.webp","1_junior_sm":"static/1_junior_sm.b431e0b17ff3.webp","1_junior_tn":"static/1_junior_tn.228276c17324.webp","1_kitchen":"static/1_kitchen.df13745b02b0.webp","1_kitchen_sm":"static/1_kitchen_sm.d793753c4464.webp","1_kitchen_tn":"static/1_kitchen_tn.dc9dfc8afa4f.webp","1_living":"static/1_living.149c18dbfb2c.webp","1_living_sm":"static/1_living_sm.f823834b5bcb.webp","1_living_tn":"static/1_living_tn.67489ba49cab.webp","1_master":"static/1_master.9a20d9f107de.webp","1_master_sm":"static/1_master_sm.039c05814ef0.webp","1_master_tn":"static/1_master_tn.fdccdcfb9096.webp","1_studio":"static/1_studio.a37eda5b2ff1.webp","1_studio_sm":"static/1_studio_sm.2cd0f4dc1f3e.webp","1_studio_tn":"static/1_studio_tn.ed81de66d6c2.webp","1_suite":"static/1_suite.2c437ea9a24b.webp","1_suite_sm":"static/1_suite_sm.dc7d5106c879.webp","1_suite_tn":"static/1_suite_tn.7fed2bf1971c.webp","1_wardrobe":"static/1_wardrobe.4677336f2622.webp","1_wardrobe_sm":"static/1_wardrobe_sm.d8081019383b.webp","1_wardrobe_tn":"static/1_wardrobe_tn.c31d6235a970.webp","2_360":"static/2_360.ca33432ee562.webp","2_360_env":"static/2_360_env.fef172a5ee38.webp","2_bath":"static/2_bath.bc19aaaef864.webp","2_bath_sm":"static/2_bath_sm.23b21ed38b3f.webp","2_bath_tn":"static/2_bath_tn.0a32591b2702.webp","2_east":"static/2_east.fca1abf2deec.webp","2_east_sm":"static/2_east_sm.502fead17c3c.webp","2_east_tn":"static/2_east_tn.cb45732209fa.webp","2_hall":"static/2_hall.7c36f657a125.webp","2_hall_sm":"static/2_hall_sm.9e4f21856b20.webp","2_hall_tn":"static/2_hall_tn.f3cc73a9cd87.webp","2_junior":"static/2_junior.9e9adf54c0e9.webp","2_junior_sm":"static/2_junior_sm.8db6690cc1f4.webp","2_junior_tn":"static/2_junior_tn.fb81e88b8a14.webp","2_kitchen":"static/2_kitchen.0fed2d7e0315.webp","2_kitchen_sm":"static/2_kitchen_sm.3ff4da424cf1.webp","2_kitchen_tn":"static/2_kitchen_tn.87207d75a98d.webp","2_living":"static/2_living.a9a7a49de730.webp","2_living_sm":"static/2_living_sm.f778e535dd5b.webp","2_living_tn":"static/2_living_tn.94d2d737f5de.webp","2_master":"static/2_master.79854c66ea56.webp","2_master_sm":"static/2_master_sm.85e63413a22b.webp","2_master_tn":"static/2_master_tn.8d753af5784a.webp","2_studio":"static/2_studio.da9af658ee3f.webp","2_studio_sm":"static/2_studio_sm.f2270294c088.webp","2_studio_tn":"static/2_studio_tn.bb2506fbd2d8.webp","2_suite":"static/2_suite.e8097245c87c.webp","2_suite_sm":"static/2_suite_sm.5458f35548a9.webp","2_suite_tn":"static/2_suite_tn.6b992be6d1a9.webp","2_wardrobe":"static/2_wardrobe.02cfd9f8d341.webp","2_wardrobe_sm":"static/2_wardrobe_sm.9b1e67df36ac.webp","2_wardrobe_tn":"static/2_wardrobe_tn.7fbe131eb390.webp","3_360":"static/3_360.87c20277ab92.webp","3_360_env":"static/3_360_env.604048dde289.webp","3_bath":"static/3_bath.f1970ebd7dad.webp","3_bath_sm":"static/3_bath_sm.28593ea2d165.webp","3_bath_tn":"static/3_bath_tn.a9e3a1cd5be3.webp","3_east":"static/3_east.38b2a50e74cb.webp","3_east_sm":"static/3_east_sm.1aa36b31a63c.webp","3_east_tn":"static/3_east_tn.9e495d7d9065.webp","3_hall":"static/3_hall.650f82e27b4a.webp","3_hall_sm":"static/3_hall_sm.79f709f1d79e.webp","3_hall_tn":"static/3_hall_tn.abffdd4c7a9e.webp","3_junior":"static/3_junior.e602375ed3a1.webp","3_junior_sm":"static/3_junior_sm.3cd650bd7270.webp","3_junior_tn":"static/3_junior_tn.6ad46f4f2eb1.webp","3_kitchen":"static/3_kitchen.e21182355357.webp","3_kitchen_sm":"static/3_kitchen_sm.3f39a6d6efd5.webp","3_kitchen_tn":"static/3_kitchen_tn.6a5de3d126db.webp","3_living":"static/3_living.21458f661717.webp","3_living_sm":"static/3_living_sm.0e9ec3c47a5e.webp","3_living_tn":"static/3_living_tn.d5620dddc441.webp","3_master":"static/3_master.834966f56db8.webp","3_master_sm":"static/3_master_sm.14c75230922d.webp","3_master_tn":"static/3_master_tn.11b935d89a39.webp","3_studio":"static/3_studio.092fcf7a16dc.webp","3_studio_sm":"static/3_studio_sm.85ff241c3c42.webp","3_studio_tn":"static/3_studio_tn.d9be83b45696.webp","3_suite":"static/3_suite.a2695e38dc51.webp","3_suite_sm":"static/3_suite_sm.7a80d1d8aa51.webp","3_suite_tn":"static/3_suite_tn.c422df6ea965.webp","3_wardrobe":"static/3_wardrobe.546d14c77b50.webp","3_wardrobe_sm":"static/3_wardrobe_sm.d1319908708f.webp","3_wardrobe_tn":"static/3_wardrobe_tn.144d6a7e9420.webp","alps":"static/alps.75da639d12e7.webp","alps_tn":"static/alps_tn.df80dbb8476f.webp","carrara":"static/carrara.819045fc9272.webp","ink":"static/ink.a8fbdfca0d12.webp","linen":"static/linen.544fb0e5d357.webp","morning":"static/morning.906916bc7d97.webp","oak":"static/oak.5d707f6a9795.webp","oak_tn":"static/oak_tn.ae0fd69147e8.webp","onyx":"static/onyx.365537feaf45.webp","plan":"static/plan.b4407f00a45e.webp","plaster":"static/plaster.966987f99df4.webp","standard":"static/standard.f71c1c0a28db.webp","walnut":"static/walnut.5d3d46a63ec9.webp","day-studio":"static/day-studio.1d8c7ae3e6ef.webp","day-living":"static/day-living.545680a2a430.webp","model":"static/model.197a732d6de3.bin","engine":"static/engine.772c99afc6da.js","home":"static/home.b9dd19f04c30.css","app":"static/app.6c1cdeb36a7a.js"},asset=k=>""+files[k];</script>
+<script src="static/app.6c1cdeb36a7a.js"></script>
+</body></html>
+
+
+
+
+
+
